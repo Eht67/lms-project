@@ -4,8 +4,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 
 /* GET USERS */
 const getUsers = asyncHandler(async (req, res) => {
-  const users = await User.find()
-    .select("-password");
+  const users = await User.find().select("-password");
 
   res.json(users);
 });
@@ -23,11 +22,23 @@ const deleteUser = asyncHandler(async (req, res) => {
 
   res.json({
     success: true,
-    message: "User deleted successfully"
+    message: "User deleted successfully",
   });
+});
+
+const getStudentDashboard = asyncHandler(async (req, res) => {
+  // This is a placeholder for the actual dashboard data you want to return.
+  // You can customize this based on your application's requirements.
+  const dashboardData = {
+    message: "Welcome to the student dashboard!",
+    user: req.user,
+  };
+
+  res.json(dashboardData);
 });
 
 export default {
   getUsers,
-  deleteUser
+  deleteUser,
+  getStudentDashboard,
 };
